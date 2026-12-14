@@ -151,6 +151,41 @@ To set some notation, for any Lie group \(G\), let us denote
 \]
 the group operations.
 
+\subsection{Lie algebras}
+Recall that, given a Lie group \(G\), its Lie algebra \(\mathrm{Lie}(G)\) or \(\mathfrak{g}\) is the set of all left-invariant vector fields on \(G\). More precisely, let \(\mathfrak{X}(G)\) be the Lie algebra of vector fields in \(G\). A vector field \(X\in \mathfrak{X}(G)\) is said to be \textit{left-invariant} if \((L_g)_*X=X\) for all \(g\in G\). Equivalently, if \(\diff_{g'}L_g(X_g)=X_{g'g}\) for all \(g,g'\in G\). Since \(F_*[X,Y]=[F_*X, F_*Y]\) holds in general for every manifold, vector field, and diffeomorphism, it follows that \((L_g)_*[X, Y]=[(L_g)_*X, (L_g)_*Y]=[X,Y]\). Hence, the subspace of left-invartiant vector fields is actually a subalgebra. An important result concerting vector fields is the following
+
+\begin{theorem} \label{th:lie_algebra_tangent_space}
+    Let \(G\) be a Lie group and \(\mathfrak{g}\) its Lie algebra. Then, there is a natural vector space isomorphism \(\varepsilon\colon \mathfrak{g}\to T_eG\). In particular, \(\dim \mathfrak{g}=\dim G\).
+\end{theorem}
+The isomorphism is given explicitly by \(\varepsilon(X)=X_e\). For the inverse, whenever \(v\in T_eG\), we can define a smooth left-invariant vector field \(X\in \mathfrak{g}\) as follows
+\[
+v^L|_g=\diff_eL_g(v).
+\]
+In particular, even though \(T_eG\) is not naturally endowed with a Lie algebra structure, we can define one as follows
+\[
+[v, w]:=[v^L, w^L]_e \qquad v,w \in T_eG.
+\]
+
+Finally, recall that given two Lie algebras \(\mathfrak{h}, \mathfrak{g}\), a linear map \(J\colon \mathfrak{h}\to \mathfrak{g}\) is a \textit{Lie algebra homomorphism} if \(J[X,Y]=[JX, JY]\) for all \(X, Y \in \mathfrak{h}\). Lie group homomorphisms give rise to Lie algebra homomorphisms as follows:
+
+\begin{theorem}
+    Let \(H\) and \(G\) be Lie groups, and let \(F\colon H \to G\) be a Lie group homomorphism. For every \(X \in \mathrm{Lie}(G)\) there exist a unique left-invariant vector field \(Y\) on \(H\) that is \(F\)-related to \(X\). That is, a unique vector field satisfying \(\diff_g F(X_g)=Y_{F(g)}\). We denote \(Y=F_*X\).
+\end{theorem}
+The isomorphism is given explicitly by
+\[
+(F_*X):=(\diff_eF(X_e))^L.
+\]
+
+On the other hand, if \(H \subset G\) is a Lie subgroup (not necessarily embedded), \(\mathrm{Lie}(H)\) is a set of vector fields on \(H\), not \(G\). However, it seems quite reasonable to think that \(\mathrm{Lie}(H)\) will be identified with some subalgebra of \(\mathrm{Lie}(G)\). That is the content of the following theorem.
+
+\begin{theorem}
+    Let \(H \subset G\) be a Lie subgroup. Then, \(\mathrm{Lie}(H)\) is canonically isomorphic to the following Lie subalgebra of \(\mathrm{Lie}(G)\):
+    \[
+    \mathfrak{h}:=i_*(\mathrm{Lie}(H))=\corch{X \in \mathrm{Lie}(G): X_e \in T_eH}
+    \]
+    where we identify \(T_eH\) with a subspace of \(T_eG\) using \(\diff_ei\) as usual.
+\end{theorem}
+
 \subsection{General properties}
 
 \begin{lemma} \label{lemma:deriv_prod_matrices}
@@ -228,7 +263,31 @@ and the entries are once again smooth because they are quotients of polynomials 
     is a Lie group of dimension \(n^2\).
 \end{theorem}
 
-Of course, it is an embedded submanifold of itself, so it is a matrix Lie group as well.
+Of course, it is an embedded submanifold of itself, so it is a matrix Lie group as well. \newline
+
+It is quite instructive to look with some detail to the Lie algebra of \(\GLnR\). Indeed, the description in terms of left-invariant vector fields is not particularly easy to work with, but as we shall see, the Lie algebra can be described in terms of usual matrices as well. That is the content of the following theorem:
+
+\begin{theorem}
+    There are natural isomorphisms
+    \[
+    \mathrm{Lie}(\GLnR) \longleftrightarrow T_{I_n} \GLnR \longleftrightarrow \mathfrak{gl}(n, \R), 
+    \]
+    where \(\mathfrak{gl}(n, \R)=(\mathrm{M}(n, \R), [\cdot, \cdot])\) and \([\cdot, \cdot]\) is the commutator of matrices, which is given by
+    \[
+    [A, B]=AB-BA.
+    \]
+\end{theorem}
+
+
+Even though we will not give any proof, there are some interesting comments to be made. First of all, the isomorphism between \(\mathrm{Lie}(\GLnR)\) and \(T_{I_n} \GLnR\) is a particular case of theorem \ref{th:lie_algebra_tangent_space}. On the other hand, \(\GLnR\) is an open subset of the vector space \(\mathrm{M}(n, \R)\), hence there is a natural isomorphism \(T_{I_n} \GLnR \cong T_{I_n}\mathrm{M}(n, \R)\). Now, \(\mathrm{M}(n, \R)\) is a vector space, hence there is a vector space isomorphism \(\mathrm{M}(n, \R) \cong T_{I_n}\mathrm{M}(n, \R)\) given by \(A \mapsto D_A\) and 
+\[
+(D_A)_B f:=\derivpoint{}{t}{t=0} f(B+tA) \qquad f \in \mathscr{C}^\infty(\mathrm{M}(n, \R)).
+\]
+Consider in \(\mathrm{M}(n, \R)\) the standard coordiantes \(X^i_j\) given by the entries of the matrices. Since \(\GLnR\subset\mathrm{M}(n, \R)\) is open, we can still use these coordinates. Hence, the isomorphism is given by sending the left invariant vector field associated to a vector
+\[
+A^i_j \cdot \derparpoint{}{X^i_j}{I_n} \in T_{I_n} \GLnR
+\]
+to the matrix \(A=(A^i_j)_{1 \leq i,j \leq n}\). One then has to show that this isomorphism sends the Lie bracket \([A^L, B^L]\) to the commutator of matrices \(AB-BA.\)
 
 \subsection{\(\SLnR\)}
 \begin{definition}
