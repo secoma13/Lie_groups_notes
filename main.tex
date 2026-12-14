@@ -1,0 +1,312 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{multicol, caption}
+\usepackage{cancel}
+\usepackage{float}
+\usepackage{xfrac}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[english]{bfunctions}
+
+\usepackage{mathrsfs}
+
+
+\usepackage{bbm}
+\usepackage{bm}
+\usepackage{slashed}
+
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{ decorations.markings}
+\usetikzlibrary{cd}
+\pgfplotsset{compat=1.18} 
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage{comment}
+
+
+\usepackage{gensymb}
+%para hipervinculos
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor = blue, %teal
+    filecolor = magenta,      
+    urlcolor = cyan,
+    citecolor = blue,
+    pdftitle={Matrix Lie groups treated rigorously},
+    pdfpagemode=FullScreen,
+    }
+
+\urlstyle{same}
+
+\usepackage{tgpagella}
+%\usepackage{newtxtext}
+%\usepackage{newtxmath}
+%\usepackage{textcomp}
+
+% para poner el wedge del tamaño normal
+\usepackage{adjustbox}
+
+
+\setlength{\topmargin}{-0.5in}
+\setlength{\textheight}{9.5in}
+\setlength{\textwidth}{6.5 in}
+\setlength{\oddsidemargin}{-0.2 in}
+\setlength{\evensidemargin}{0in}
+
+\usepackage{biblatex}
+\bibliography{Referencias}
+
+\newenvironment{Figure}
+  {\par\medskip\noindent\minipage{\linewidth}}
+  {\endminipage\par\medskip}
+
+
+\definecolor{mygreen}{RGB}{50, 168, 54}
+
+
+\newcommand{\sucn}[1]{
+    \corch{#1_n}_{n\in \N}
+}
+
+\newcommand{\argmin}[1]{
+    \underset{#1}{\mathrm{argmin}} \ 
+}
+
+\newcommand{\argmax}[1]{
+    \underset{#1}{\mathrm{argmax}} \ 
+}
+
+\newcommand{\redexp}[1]{
+{\color{red} #1}
+}
+
+\newcommand{\bluexp}[1]{
+{\color{blue} #1}
+}
+
+\newcommand{\GLnR}{
+    \mathrm{GL}(n, \R)
+}
+
+\newcommand{\GLnC}{
+    \mathrm{GL}(n, \C)
+}
+
+\newcommand{\SLnR}{
+    \mathrm{SL}(n, \R)
+}
+
+\newcommand{\OnR}{
+    \mathrm{O}(n)
+}
+
+\newcommand{\ii}{
+    \mathrm{i} \hspace{1 pt}
+}
+
+\title{Matrix Lie groups treated rigorously}
+\author{Sergio Martín Nieto}
+\date{November 2026}
+
+
+\begin{document}
+
+\begin{center}
+{\scshape\Large Matrix Lie groups treated rigorously \par}
+\vspace{0.2cm}
+{ Sergio Martín Nieto\par}
+\vspace{0.2cm}
+% {\includegraphics[scale = 0.8]{escudouva.png}\par}
+{\textit{Poner algo.} \par}
+\vspace{0.2cm}
+{Fecha \par}
+\end{center}
+
+\par\noindent\rule{\textwidth}{0.4pt}
+
+\begin{abstract}
+    We present a rigorous account of matrix Lie groups within the general theory of Lie Groups. We calculate the Lie algebra of most groups used in physics, and we justify  the topological properties of most common groups.
+\end{abstract}
+
+\tableofcontents
+
+\section{The basics}
+We devote this section to stating some standard results that can be found in almost any text touching the subject of Lie groups. Recall that, in general, a Lie group is defined as a smooth manifold \(G\) that is endowed with a smooth manifold structure and such that the product and inversion maps are smooth. By a \textit{Lie subgroup}, we refer to a subgroup \(H\) of \(G\) that has a topology and manifold structure making it into a Lie group and an immersed submanifold. If \(H \subset G\) is an embedded submanifold, we call it an \textit{embedded Lie subgroup.} By a \textit{matrix Lie group} we mean any embedded Lie subgroup of \(\GLnR\) or \(\GLnC\). \newline
+
+To set some notation, for any Lie group \(G\), let us denote 
+\[
+\begin{array}{cccc}
+    m\colon & G \times G & \longrightarrow & G \\
+     & (x, y) & \mapsto & x\cdot y 
+\end{array} \hspace{2 cm} \begin{array}{cccc}
+    i\colon & G & \longrightarrow & G \\
+    & x & \mapsto & x^{-1}
+\end{array}
+\]
+the group operations.
+
+\subsection{General properties}
+
+\begin{lemma} \label{lemma:deriv_prod_matrices}
+    Let \(A(t)=(a_{ij}(t))_{1\leq i,j \leq n}\) and \(B(t)=(b_{ij}(t))_{1\leq i,j \leq n}\) be two matrices whose entries are smooth functions. Defining the derivative component-wise, we have
+    \[
+    \deriv{}{t} (A(t)\cdot B(t)) = A'(t)\cdot B(t) + A(t)\cdot B'(t).
+    \]
+\end{lemma}
+\begin{proof}
+    Recall that
+    \[
+    (A(t)\cdot B(t))_{ij} = \sum_{k=1}^n a_{ik}(t)\cdot b_{kj}(t).
+    \]
+    Thus, 
+    \[
+    \deriv{(A(t)\cdot B(t))_{ij}}{t} = \sum_{k=1}^n \parent{a_{ik}'(t)\cdot b_{kj}(t) + a_{ik}(t)\cdot b_{kj}'(t)} = (A'(t)\cdot B(t))_{ij} + (A(t)\cdot B'(t))_{ij}.
+    \]
+\end{proof}
+
+\section{Most common groups}
+
+\subsection{\(\GLnR\)}
+First of all, we define \(\mathrm{M}(n, \R)\) the set of real matrices of dimension \(n \times n\), and \(\mathrm{M}(n, \C)\) the set of complex matrices of dimension \(n \times n\). We may always identify \(\mathrm{M}(n, \R)\cong \R^{n^2}\), the latter being (of course) a real smooth manifold with the standard topology and smooth structure. The set of \textit{complex} square matrices will be treated as a \textit{real manifold} as well. Indeed, \(\mathrm{M}(n, \C)\cong \C^{n^2}\), the latter being a real smooth manifold as well. Indeed, we endow it with its natural (product topology), and with the smooth structure given by the single chart
+\begin{equation} \label{eq:chart_MnC}
+\begin{array}{ccc}
+    \mathrm{M}(n, \C) & \longrightarrow & \R^{2n^2} \\
+    A = \begin{pmatrix}
+        a_{11} + \ii b_{11} & a_{12} + \ii b_{12} & \ldots & a_{1n} + \ii b_{1n} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_{n1} + \ii b_{n1} & a_{n2} + \ii b_{n2} & \ldots & a_{nn} + \ii b_{nn}
+    \end{pmatrix} & \to & 
+    (a_{11}, b_{11}, a_{12}, b_{12}, \ldots , a_{nn}, b_{nn}).
+\end{array}
+\end{equation}
+
+Having said that, let us devote some time to the study of \(\GLnR\) and \(\GLnC\). For \(\GLnR\), it follows from basic linear algebra that it is a group under composition. Moreover, the map \(\det\colon \mathrm{M}(n, \R) \to \R\) is smooth. Indeed, if \(A=(a_{ij})_{1 \leq i,j \leq n}\), 
+\[
+\det (A) = \sum_{\sigma \in S_n} (-1)^\sigma \cdot a_{1\sigma(1)}a_{2\sigma(2)} \ldots a_{n\sigma(n)}
+\]
+is a polynomial in the entries of \(A\), thus continuous and smooth. Since, by definition 
+\[
+\GLnR = \corch{A\in \mathrm{M}(n, \R): \det A \neq 0},
+\]
+we may rewrite it equivalently as \(\GLnR={\det}^{-1}(\R \setminus \corch{0})\). Since \(\det\) is continuous and \(\R\setminus\corch{0}\) is open in \(\R\) (for the usual topology), we deduce that \(\GLnR\) is an open subset of \(\mathrm{M}(n, \R)\), hence an open submanifold (and thus an embedded submanifold), whose dimension is \(n^2\). Let us now check that the product and inverse map are both smooth. Let \(B=(b_{ij})_{1 \leq i,j \leq n}\). Let \(C=A\cdot B\). Then
+\[
+c_{kl} = \sum_{j=1}^n a_{ki}\cdot b_{il}.
+\]
+Thus, if \(\phi\colon\mathrm{M}(n, \R)\to \R^{n^2}\) is the usual chart, we have
+\[
+\big[\phi \circ m \circ (\phi^{-1} \times \phi^{-1})\big] \big((a_{11}, \ldots a_{nn}), (b_{11}, \ldots b_{nn})\big) = (c_{11}, \ldots c_{nn})
+\]
+and the entries of the localization of the product map are polynomials, hence smooth. For the inverse map, recall that Cramer's formula implies that
+\[
+A^{-1} = \frac{1}{\det(A)}\cdot \mathrm{adj}(A), \qquad \mathrm{adj}(A)_{ji} = (-1)^{i+j} \alpha_{ij}
+\]
+and \(\alpha_{ij}\) is the minor obtained by removing the \(i\)th row ant the \(j\)th column of \(A\). Hence, 
+\[
+\big[\phi \circ i \circ \phi^{-1} \big] (a_{11}, \ldots a_{nn}) = \parent{\frac{\alpha_{11}}{\det A}, \frac{-\alpha_{21}}{\det A}, \ldots \frac{\alpha_{nn}}{\det A}}
+\]
+and the entries are once again smooth because they are quotients of polynomials on the entries of \(A\), and the determinant of \(A\) is never zero. In conclusion, \(m\) and \(i\) are smooth maps. We have thus proven the following.
+
+\begin{theorem}
+    For any \(n \in \N\), the group \(\GLnR\) endowed with the subspace topology of \(\mathrm{M}(n, \R)\) and the smooth structure induced by the single chart 
+    \begin{equation} \label{eq:MnR_chart}
+    \begin{array}{ccc}
+    \mathrm{M}(n, \R) & \longrightarrow & \C^{n^2} \\
+    A = \begin{pmatrix}
+        a_{11} & a_{12} +  & \ldots & a_{1n} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_{n1}  & a_{n2}  & \ldots & a_{nn} 
+    \end{pmatrix} & \mapsto & 
+    (a_{11}, a_{12}, b_{12}, \ldots , a_{nn})
+\end{array}
+\end{equation}
+    is a Lie group of dimension \(n^2\).
+\end{theorem}
+
+Of course, it is an embedded submanifold of itself, so it is a matrix Lie group as well.
+
+\subsection{\(\SLnR\)}
+\begin{definition}
+    We define the \textit{special linear group} as 
+    \[
+    \SLnR := \corch{A \in \GLnR : \det A = 1}.
+    \]
+\end{definition}
+Firstly, observe that \(\SLnR\) is indeed a subgroup of \(\GLnR\). It is obviously a subset of the former, and \(\det (A\cdot B) = \det A \cdot \det B\) and \(\det (A^{-1}) = (\det A)^{-1}\), hence, given \(A, B \in \SLnR\), we have \(A\cdot B \in \SLnR\) and \(A^{-1}\in \SLnR\). It is therefore a subgroup.
+
+\begin{theorem}
+    For every \(n \in \N\), \(\SLnR\) has a unique smooth manifold structure that turns it into an \((n^2-1)\)-dimensional embedded Lie subgroup of \(\GLnR\).
+\end{theorem}
+\begin{proof}
+    Observe that \(\R^*:=\R \setminus\corch{0}\) is open in the standard topology, hence a submanifold, and a Lie group because products of real numbers and inversion of nonzero real numbers are smooth. Moreover, \(\det\colon \GLnR\to \R^*\) is a Lie group homomorphism. By definition, \(\SLnR= \ker(\det)={\det}^{-1}(1)\). By continuity of the determinant, this means that \(\SLnR\subset \GLnR\) is closed. Moreover, since \(\det\) is a Lie group homomorphism, it follows that \(\ker(\det)\) is a (properly) embedded submanifold whose codimension is equal to the rank of \(\det\). Now, since \(\det\) is a Lie group homomorphism, it has constant rank, and it is clearly surjective. By the global rank theorem, it is a smooth submersion, so its rank is one, and therefore \(\dim \SLnR = n^2-1\). 
+\end{proof}
+
+\begin{obs}
+    \(\SLnR\) is closed in \(\GLnR\), but it is not compact. Indeed, its topology is the subspace topology induced by \(\R^{n^2}\) though the chart \eqref{eq:MnR_chart}. This means that it will compact if and only if it is bounded (with respect to \textit{any} norm) in \(\R^{n^2}\). It is clear that it is not the case, because all the matrices of the form
+    \[
+    A_n = \begin{pmatrix}
+        n & 0 & 0 & \ldots & 0 \\
+        0 & 1/ n & 0 &  \ldots & 0 \\
+        0 & 0 & 1 &  \ldots  & 0 \\
+        \vdots & \vdots  & \vdots & \ddots & 0 \\
+        0 & 0  & 0 & \ldots  & 1  
+    \end{pmatrix}
+    \]
+    are in \(\SLnR\). Taking any norm, for example \(\norm{\cdot}_\infty\), we see that \(\norm{A_n}_\infty = n\), thus the set is not bounded.
+\end{obs}
+
+\subsection{\(\OnR\)}
+\begin{definition}
+    We define the \textit{orthogonal group} as 
+    \[
+    \mathrm{O}(n, \R):=\corch{A \in \mathrm{M}(n, \R): A\cdot A^T = I_n}.
+    \]
+\end{definition}
+
+\begin{obs}
+    There are several equivalent characterizations of the orthogonal group. For instance, we may define it as the group composed of the matrices that preserve the eucliean inner product, that is, the group of all matrices \(A\in \mathrm{M}(n, \R)\) such that \(\langle A \bm{x}, A \bm{y}\rangle = \langle \bm{x}, \bm{y} \rangle\) for all \(\bm{x}, \bm{y} \in \R^n\). This condition on its own forces \(A\) to be non-singular. Indeed, if \(\bm{x}\in \ker A\), we would have \(0<\langle \bm{x}, \bm{x}\rangle=\langle A \bm{x}, A \bm{x}\rangle=\langle \bm{0}, \bm{0}\rangle = 0\), which is a contradiction. Moreover, by expanding the product, one sees that this is equivalent to \(A \cdot A^{T}=A^{T}\cdot A=I_n\), or in other words, orthogonal matrices are those whose inverse is their transpose. Moreover, this implies that the row of \(A\) are orthonormal (because the \(i,j\)th element of \(A^T\cdot A\) is the scalar product of the \(i\)th and \(j\)th rows of \(A\)).
+\end{obs}
+Observe that \(\OnR\) is clearly a subgroup of \(\GLnR\). Indeed, we have shown that orthogonal matrices are non-singular. Moreover, if \(A, B \in \OnR\) we have
+\[
+(A\cdot B)^T\cdot A\cdot B = B^T \cdot A^T \cdot A \cdot B =B^T \cdot I_n \cdot B =I_n
+\]
+and, \((A^{-1})^T \cdot A^{-1}=A\cdot A^{-1}=I_n\). We can show that \(\OnR\) is an embedded Lie subgroup, this time using techniques related to group actions.
+
+\begin{theorem}
+    For each \(n \in \N\), endowing \(\OnR\) with the standard topology, it has a unique smooth manifold structure that makes it into an \(n\cdot(n-1)/2 \ \)-dimensional embedded Lie subgroup of \(\GLnR\).  
+\end{theorem}
+\begin{proof}
+    Consider the right actions of \(\OnR\) on \(\GLnR\) and \(\mathrm{M}(n, \R)\) given, respectively, by right multiplication and
+    \[
+    X \cdot B:= B^T \cdot X \cdot B \qquad X \in \mathrm{M}(n, \R), B \in \OnR. 
+    \]
+    Consider the map 
+    \[
+    \begin{array}{cccc}
+        \Phi\colon & \GLnR & \longrightarrow & \mathrm{M}(n, \R) \\
+         & A & \mapsto & A^{T}\cdot A. 
+    \end{array}
+    \]
+    \(\Phi\) is smooth with respect to the usual smooth structures in these spaces because the entries of \(A^T \cdot A\) are polynomials in the entries of \(A\). Moreover, the map \(\Phi\) is \(\GLnR\)-equivariant. Indeed,
+    \[
+    \Phi(A\cdot B) = (AB)^T  (AB) = B^T  A^T A  B = B^T \Phi(A) B =\Phi(A)\cdot B.
+    \]
+    Hence, \(\Phi\) is \(\GLnR\)-equivariant. Moreover, \(\OnR=\Phi^{-1}(I_n)\), so it is a level set (and closed in \(\GLnR\)). Since \(\Phi\) is equivariant, and the action of \(\GLnR\) on itself by right multiplication is clearly transitive it has constant rank. This shows that \(\Phi^{-1}(I_n)\) is an embedded submanifold of \(\GLnR\), hence \(\OnR\) is an embedded Lie subgroup. \newline
+
+    It remains to check its dimension. Let \(B \in T_{I_n} \GLnR \cong \mathrm{M}(n, \R)\). We may calculate \(\diff_{I_n}\Phi(B)\) using smooth curves. Hence, consider the curve \(\gamma\colon(-\varepsilon, \varepsilon) \to \mathrm{GL}(n, \R), t \mapsto I_n+t\cdot B\). This is well-defined for some \(\varepsilon>0\). Indeed, composing with the determinant, we may consider the map \(\Upsilon\colon \R \to \R , t\mapsto \det(I_n+t\cdot B)\). This map is composition of continuous maps, hence continuous, and \(\Upsilon(0)=\det I_n=1 \neq 0\). By continuity, there is some neighborhood \((-\varepsilon, \varepsilon)\) of \(0\) were the map does not vanish. In that interval, the curve \(I_n+t\cdot B\) is contained in \(\mathrm{GL}(n, \R)\). The differential can then be calculated as (see lemma \ref{lemma:deriv_prod_matrices})
+    \[
+    \diff_{I_n}\Phi(B) = \derivpoint{}{t}{t=0} \Phi(\gamma(t)) = \derivpoint{}{t}{t=0} (I_n+t\cdot B)^T \cdot (I_n+t\cdot B)=B^T + B.
+    \] 
+    Hence, \(\diff_{I_n}\Phi(\mathrm{M}(n, \R))\) is contained in the vector subspace of \(\mathrm{M}(n, \R)\cong T_{I_n}(\mathrm{M}(n, \R))\) consisting of symmetrical matrices. Moreover, \(\diff_{I_n}\Phi\) is surjective. Indeed, given \(B\) symemtrical, \(B=\diff_{I_n}\Phi(1/2\cdot B)=B\). We thus deduce that the rank of \(\Phi\) is equal to the dimension of the space of symmetric matrices. Any symmetric matrix is determined by the coefficients above its diagonal, hence, its dimension is \(\sum_{k=1}^n k=n\cdot (n+1)/2\). Finally, this implies that
+    \[
+    \dim \OnR = n^2-\frac{n\cdot (n+1)}{2}=\frac{n\cdot (n-1)}{2}.
+    \] 
+\end{proof}
+
+ 
+\end{document}
